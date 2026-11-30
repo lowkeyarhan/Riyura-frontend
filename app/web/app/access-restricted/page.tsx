@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
 import ErrorScreen from "@riyura/ui-web/ErrorScreen";
 
@@ -18,13 +17,14 @@ export default function AccessRestrictedPage() {
       title="Developer tools detected"
       description="Riyura has restricted this page because browser developer tools were detected while the application was open. Close Developer Tools before returning to Riyura."
       actions={
-        <Link
+        // eslint-disable-next-line @next/next/no-html-link-for-pages -- hard reload restarts the guard
+        <a
           href="/"
           className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-white/90 active:scale-95"
           style={{ fontFamily: "Montserrat, sans-serif" }}
         >
           Return to Riyura
-        </Link>
+        </a>
       }
     />
   );

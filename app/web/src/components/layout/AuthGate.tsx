@@ -13,8 +13,11 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
+  const isRestrictionRoute = pathname === "/access-restricted";
+
   const isPublic = Boolean(
     pathname === "/" ||
+    isRestrictionRoute ||
     pathname?.startsWith("/landing") ||
     pathname?.startsWith("/auth"),
   );
@@ -49,7 +52,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   }, [loading, user, isPublic, router]);
 
   useEffect(() => {
-    if (loading || !user || onboarded === null) return;
+    if (isRestrictionRoute || loading || !user || onboarded === null) return;
 
     const targetRoute = !onboarded
       ? pathname === "/onboarding"
@@ -68,7 +71,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         router.replace(targetRoute);
       }, 100);
     });
-  }, [loading, user, onboarded, isPublic, pathname, router]);
+  }, [loading, user, onboarded, isPublic, isRestrictionRoute, pathname, router]);
 
   const shouldShowNavbar = !isPublic && pathname !== "/onboarding";
 

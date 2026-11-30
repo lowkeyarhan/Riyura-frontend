@@ -2,19 +2,19 @@
 
 > **For agentic workers:** Execute tasks in order, one commit per task. Verify with `rtk tsc --noEmit` and `rtk next build` before the final commit.
 
-**Goal:** Fix the AUDIT.md findings that affect correctness, efficiency, and cleanup without breaking existing behavior.
+**Goal:** Fix the docs/AUDIT.md findings that affect correctness, efficiency, and cleanup without breaking existing behavior.
 
 **Architecture:** Keep the current App Router/BFF/hook structure. Merge only duplicated routes and delete dead code. No new dependencies except the corrected `eslint-config-next` version.
 
 **Tech Stack:** Next.js 16 App Router, React 19, TypeScript strict, Supabase SSR, Tailwind v4.
 
-**Spec:** `AUDIT.md`
+**Spec:** `docs/AUDIT.md`
 
 ## Global Constraints
 
 - No new code comments.
 - Preserve public URLs.
-- Do not commit user-owned files: `.claude/claude.md`, `next-env.d.ts`, `AGENTS.md`, `AUDIT.md`, `UI-CSS-SSR.md`.
+- Do not commit user-owned files: `docs/claude.md`, `next-env.d.ts`, `AGENTS.md`, `docs/AUDIT.md`, `docs/UI-CSS-SSR.md`.
 - Every task is one commit.
 
 ---

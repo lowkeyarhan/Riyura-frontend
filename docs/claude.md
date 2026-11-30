@@ -28,9 +28,9 @@ Single source of truth for Claude Code, Codex, and other AI coding agents. Read 
 | Path                 | Responsibility                                                                |
 | -------------------- | ----------------------------------------------------------------------------- |
 | `AGENTS.md`          | Agent entrypoint: rules, commands, architecture summary, and RTK usage.       |
-| `.claude/claude.md`  | Shared AI-agent memory, conventions, and full codebase graph.                 |
+| `docs/claude.md`  | Shared AI-agent memory, conventions, and full codebase graph.                 |
 | `README.md`          | Human-facing project overview, architecture notes, env vars, and local setup. |
-| `WATCH_PARTY.md`     | Watch party feature documentation and operational notes.                      |
+| `docs/WATCH_PARTY.md`     | Watch party feature documentation and operational notes.                      |
 | `package.json`       | npm scripts, dependency manifest, and project metadata.                       |
 | `package-lock.json`  | Locked npm dependency graph for reproducible installs.                        |
 | `app/web/tsconfig.json`      | TypeScript compiler options, strict mode, JSX mode, and path aliases.         |

@@ -76,7 +76,7 @@
 ### 10. Watch party progress is pushed every 5 minutes and participants never follow it
 
 - **What this is:** The host's progress sync in `src/hooks/party/useWatchParty.ts`.
-- **Problem:** The host pushes progress every 5 minutes (`PROGRESS_PUSH_INTERVAL_MS`, line 15), while `WATCH_PARTY.md` says every ~5 seconds. Participants store `partyState.progress` but never seek to it; only a provider change calls `syncPlayer` (lines 423-451). Participants drift minutes behind and never catch up.
+- **Problem:** The host pushes progress every 5 minutes (`PROGRESS_PUSH_INTERVAL_MS`, line 15), while `docs/WATCH_PARTY.md` says every ~5 seconds. Participants store `partyState.progress` but never seek to it; only a provider change calls `syncPlayer` (lines 423-451). Participants drift minutes behind and never catch up.
 - **Fix:** Push every ~5 seconds (or on pause/seek). On `PARTY_STATE_UPDATED`, seek the participant's player when the difference is above a few seconds, or reload the iframe with the host's `startAt`. If the provider cannot seek, reload the iframe.
 - **If we skip it:** Watch parties are not actually in sync.
 

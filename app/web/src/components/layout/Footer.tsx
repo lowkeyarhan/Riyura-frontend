@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { MessageCircle, Instagram, Dribbble, Linkedin } from "lucide-react";
+import { MessageCircle, Camera, Palette, Briefcase } from "lucide-react";
 
+// lucide v1 dropped brand icons; these are the closest generic stand-ins.
 const socials = [
   { Icon: MessageCircle, href: "#", label: "Contact" },
-  { Icon: Instagram, href: "https://instagram.com/", label: "Instagram" },
-  { Icon: Dribbble, href: "https://dribbble.com/", label: "Dribbble" },
-  { Icon: Linkedin, href: "https://linkedin.com/", label: "LinkedIn" },
+  { Icon: Camera, href: "https://instagram.com/", label: "Instagram" },
+  { Icon: Palette, href: "https://dribbble.com/", label: "Dribbble" },
+  { Icon: Briefcase, href: "https://linkedin.com/", label: "LinkedIn" },
 ];
 
 const linkGroups = [

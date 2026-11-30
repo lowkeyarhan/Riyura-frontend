@@ -83,6 +83,7 @@ Single source of truth for Claude Code, Codex, and other AI coding agents. Read 
 | `app/web/app/auth/callback/page.tsx`        | Supabase auth callback handler.                                                                |
 | `app/web/app/party/movie/page.tsx`          | Movie watch party room/player page.                                                            |
 | `app/web/app/party/tv/page.tsx`             | TV watch party room/player page.                                                               |
+| `app/web/app/access-restricted/page.tsx`    | Public DevTools-detected restriction page with a return link.                                   |
 
 ### Internal API Routes
 
@@ -155,7 +156,8 @@ Packages are imported through the `@riyura/*` aliases in `app/web/tsconfig.json`
 
 | Path                                           | Responsibility                                                 |
 | ---------------------------------------------- | -------------------------------------------------------------- |
-| `app/web/src/components/layout/AuthGate.tsx`           | Route protection and auth/onboarding redirects.                |
+| `app/web/src/components/layout/AuthGate.tsx`           | Route protection and auth/onboarding redirects (`/access-restricted` is public). |
+| `app/web/src/components/layout/ProductionDevToolsGuard.tsx` | Production-only DevTools detector, context-menu/shortcut suppression, and redirect. |
 | `app/web/src/components/layout/ChunkErrorHandler.tsx`  | Global listener for failed dynamic chunks and reload recovery. |
 | `app/web/src/components/layout/Navbar.tsx`             | Desktop navigation bar.                                        |
 | `app/web/src/components/layout/MobileNavbar.tsx`       | Mobile navigation bar.                                         |

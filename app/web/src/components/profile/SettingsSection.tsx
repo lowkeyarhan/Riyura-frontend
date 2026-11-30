@@ -1,4 +1,4 @@
-import { User, CreditCard, Key, Shield } from "lucide-react";
+import { Key } from "lucide-react";
 import { SettingsLink, SettingsLinkItem } from "./SettingsLink";
 import { GeminiApiKeyInput } from "./GeminiApiKeyInput";
 import type { ApiKeyProp } from "@/src/hooks/profile/useGeminiApiKey";

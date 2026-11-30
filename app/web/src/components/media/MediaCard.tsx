@@ -58,7 +58,6 @@ const TYPE_CONFIG: Record<
 export default function MediaCard({
   item,
   onClick,
-  onRemove,
   onContextMenu,
   onLongPress,
 }: MediaCardProps) {
@@ -72,7 +71,7 @@ export default function MediaCard({
   );
   const [isLongPressing, setIsLongPressing] = useState(false);
 
-  const handleTouchStart = (e: React.TouchEvent) => {
+  const handleTouchStart = () => {
     if (!onLongPress) return;
     setIsLongPressing(true);
     const timer = setTimeout(() => {

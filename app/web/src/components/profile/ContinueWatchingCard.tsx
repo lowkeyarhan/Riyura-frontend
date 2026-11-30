@@ -2,9 +2,10 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Play, Trash2 } from "lucide-react";
 import { MediaType } from "@riyura/props/global/mediaType";
+import type { ContinueWatchingItem } from "@riyura/props/profile/continueWatching";
 
 interface ContinueWatchingCardProps {
-  item: any;
+  item: ContinueWatchingItem;
   onClick: () => void;
   onDelete: (e: React.MouseEvent) => void;
   isFirst?: boolean;

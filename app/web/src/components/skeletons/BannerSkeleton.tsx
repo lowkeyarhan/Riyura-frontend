@@ -3,7 +3,6 @@
 import React from "react";
 import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { ContinueWatchingSkeleton } from "./ContinueWatchingSkeleton";
 
 export default function BannerSkeleton() {
   return (

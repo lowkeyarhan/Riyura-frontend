@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Clock } from "lucide-react";
-import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
+import { SkeletonTheme } from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { ContinueWatchingListSkeleton } from "@/src/components/skeletons/ContinueWatchingSkeleton";
 import { ContinueWatchingCard } from "./ContinueWatchingCard";
+import type { ContinueWatchingItem } from "@riyura/props/profile/continueWatching";
 
 interface ContinueWatchingSectionProps {
-  items: any[];
+  items: ContinueWatchingItem[];
   isLoading: boolean;
-  onPlay: (item: any) => void;
+  onPlay: (item: ContinueWatchingItem) => void;
   onDelete: (e: React.MouseEvent, itemId: number) => void;
 }
 

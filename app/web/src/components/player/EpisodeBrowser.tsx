@@ -1,9 +1,6 @@
 import { useState } from "react";
-import Image from "next/image";
 import {
   Search,
-  Filter,
-  ArrowUpDown,
   Play,
   LayoutGrid,
   List,

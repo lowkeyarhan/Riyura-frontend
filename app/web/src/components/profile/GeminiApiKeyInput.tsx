@@ -19,7 +19,6 @@ export function GeminiApiKeyInput({
   onDelete,
   isLoading,
   isSaving,
-  keyPreview,
   hasKey,
 }: GeminiApiKeyInputProps) {
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);

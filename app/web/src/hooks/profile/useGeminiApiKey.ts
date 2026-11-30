@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { getSupabaseSession } from "@/src/lib/auth/getSession";
 import { api } from "@/src/lib/api";
 import { useNotification } from "@riyura/lib/contexts/NotificationContext";

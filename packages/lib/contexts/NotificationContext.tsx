@@ -54,7 +54,10 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({
   };
 
   const addNotification = (message: string, type: NotificationType) => {
-    const id = crypto.randomUUID();
+    // Hermes (React Native) may not expose crypto.randomUUID.
+    const id =
+      globalThis.crypto?.randomUUID?.() ??
+      `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     setNotifications((prev) => [...prev, { id, message, type }]);
     const t = setTimeout(() => removeNotification(id), 5000);
     timeoutsRef.current.set(id, t);

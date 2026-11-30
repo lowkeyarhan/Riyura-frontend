@@ -64,10 +64,8 @@ export default function RecommendationCard({
   posterUrl,
   year,
   type,
-  rating,
   reason,
   onClick,
-  onRemove,
   onContextMenu,
   onLongPress,
 }: RecommendationCardProps) {
@@ -82,7 +80,7 @@ export default function RecommendationCard({
   );
   const [isLongPressing, setIsLongPressing] = useState(false);
 
-  const handleTouchStart = (e: React.TouchEvent) => {
+  const handleTouchStart = () => {
     if (!onLongPress) return;
     setIsLongPressing(true);
     const timer = setTimeout(() => {

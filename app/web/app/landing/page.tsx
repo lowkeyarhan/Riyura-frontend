@@ -7,7 +7,6 @@ import SmoothScroll from "@/src/components/ui/SmoothScroll";
 import FloatingNavbar from "@/src/components/ui/FloatingNavbar";
 
 import Link from "next/link";
-import Image from "next/image";
 import dynamic from "next/dynamic";
 import "../globals.css";
 import {
@@ -15,8 +14,6 @@ import {
   ArrowUpRight,
   Headphones,
   Radio,
-  Linkedin,
-  X,
 } from "lucide-react";
 
 import type { LiquidEtherProps } from "@/src/components/ui/LiquidEther";

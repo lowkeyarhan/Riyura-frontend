@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { Edit2, LogOut } from "lucide-react";
-import { StatBadge, Stat } from "./StatBadge";
+import { Edit2 } from "lucide-react";
 
 interface ProfileHeaderProps {
   fullName: string;

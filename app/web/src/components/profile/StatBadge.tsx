@@ -1,4 +1,4 @@
-import { Film, Tv, Clock, LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 export interface Stat {
   label: string;

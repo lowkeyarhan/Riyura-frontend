@@ -139,13 +139,13 @@ Key hooks:
   - `backendClient`: talks to the separate backend at `BACKEND_URL` (defaults to `http://localhost:8080/api`)
   - `apiClient`: generic client for relative/internal calls (baseURL `""`)
 - **`app/web/src/lib/auth/supabase.ts`**: browser Supabase client using `NEXT_PUBLIC_*` env vars.
+- **`app/web/src/lib/api.ts`**: web instance of the shared `@riyura/api` client (Supabase bearer token, same-origin).
 - **`app/web/src/lib/contexts/*`**
-  - `NotificationContext`: global notification queue with auto-dismiss
+  - `ApiKeyContext`: Gemini API key state
   - `BackendHealthContext`: checks backend health when the user is authenticated and not on public routes
+- **`@riyura/lib/contexts/NotificationContext`**: global notification queue with auto-dismiss, shared with future mobile.
 - **`app/web/src/lib/config.ts`**: image base URL configuration (TMDB by default).
 - **`@riyura/lib/tmdb-images`**: normalizes poster/backdrop paths to avoid malformed TMDB URLs.
-- **`app/web/src/lib/utils/encryption.ts`**: AES-256-GCM encryption utilities for server-side key handling.
-- **`app/web/src/lib/db/database.ts`**: Supabase table helpers for profiles/watchlist/watch history (used by UI/services where appropriate).
 
 ### DTOs + “props” types (`packages/props/`)
 

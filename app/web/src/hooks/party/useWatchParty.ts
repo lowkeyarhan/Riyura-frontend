@@ -76,6 +76,7 @@ export function useWatchParty({
   const heartbeatTimerRef = useRef<NodeJS.Timeout | null>(null);
   const progressTimerRef = useRef<NodeJS.Timeout | null>(null);
   const reconnectBackoffRef = useRef(0);
+  const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const renderedIdsRef = useRef<Set<string>>(new Set());
   const isMountedRef = useRef(true);
   const isLeavingRef = useRef(false);
@@ -131,6 +132,10 @@ export function useWatchParty({
   };
 
   const clearTimers = useCallback(() => {
+    if (reconnectTimerRef.current) {
+      clearTimeout(reconnectTimerRef.current);
+      reconnectTimerRef.current = null;
+    }
     if (heartbeatTimerRef.current) {
       clearInterval(heartbeatTimerRef.current);
       heartbeatTimerRef.current = null;
@@ -478,6 +483,7 @@ export function useWatchParty({
 
   const connectSSE = useCallback(
     async (id: string) => {
+      if (!isMountedRef.current) return;
       if (sseAbortControllerRef.current) sseAbortControllerRef.current.abort();
       const controller = new AbortController();
       sseAbortControllerRef.current = controller;
@@ -537,7 +543,10 @@ export function useWatchParty({
             SSE_RECONNECT_MAX_DELAY_MS,
           );
           reconnectBackoffRef.current++;
-          setTimeout(() => connectSSE(id), delay);
+          reconnectTimerRef.current = setTimeout(
+            () => connectSSE(id),
+            delay,
+          );
         } else {
           if (isMountedRef.current) setIsConnected(false);
         }
@@ -554,7 +563,10 @@ export function useWatchParty({
             SSE_RECONNECT_MAX_DELAY_MS,
           );
           reconnectBackoffRef.current++;
-          setTimeout(() => connectSSE(id), delay);
+          reconnectTimerRef.current = setTimeout(
+            () => connectSSE(id),
+            delay,
+          );
         }
       }
     },

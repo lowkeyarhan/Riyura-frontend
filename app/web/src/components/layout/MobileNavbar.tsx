@@ -7,7 +7,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/src/hooks/useAuth";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  X,
   Home,
   Bookmark,
   Search,
@@ -15,7 +14,6 @@ import {
   LogOut,
   PanelLeft,
   ChevronRight,
-  User,
 } from "lucide-react";
 
 const NAV_LINKS = [
@@ -29,7 +27,7 @@ export default function MobileNavbar() {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const { user, firstName, avatarUrl, signOut } = useAuth();
 
   const toggleMenu = () => setIsOpen(!isOpen);

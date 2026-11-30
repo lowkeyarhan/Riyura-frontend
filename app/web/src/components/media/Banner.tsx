@@ -16,6 +16,7 @@ import { ContinueWatchingSkeleton } from "../skeletons/ContinueWatchingSkeleton"
 import { SkeletonTheme } from "react-loading-skeleton";
 import { useNotification } from "@riyura/lib/contexts/NotificationContext";
 import { getSupabaseSession } from "@/src/lib/auth/getSession";
+import { api } from "@/src/lib/api";
 import { imageConfig } from "@/src/lib/config";
 
 const AUTO_SLIDE_INTERVAL = 8000;
@@ -281,8 +282,8 @@ export default function Banner({ initialItems }: BannerProps) {
           return;
         }
 
-        const response = await fetch("/api/profile/history?page=0", {
-          headers: { Authorization: `Bearer ${session.access_token}` },
+        const response = await api.request("/api/profile/history?page=0", {
+          auth: true,
         });
 
         if (!response.ok) {
@@ -364,9 +365,9 @@ export default function Banner({ initialItems }: BannerProps) {
         if (!session) return;
 
         const mediaType = toMediaType(currentItem.contentType);
-        const res = await fetch(
+        const res = await api.request(
           `/api/profile/watchlist?tmdbId=${currentItem.tmdbId}&mediaType=${mediaType}`,
-          { headers: { Authorization: `Bearer ${session.access_token}` } },
+          { auth: true },
         );
         if (!res.ok) return;
         const data = await res.json();
@@ -402,16 +403,13 @@ export default function Banner({ initialItems }: BannerProps) {
         return;
       }
 
-      const res = await fetch("/api/profile/watchlist", {
+      const res = await api.request("/api/profile/watchlist", {
         method: isWatchlisted ? "DELETE" : "POST",
-        headers: {
-          Authorization: `Bearer ${session.access_token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
+        auth: true,
+        body: {
           tmdb_id: currentItem.tmdbId,
           media_type: mediaType,
-        }),
+        },
       });
 
       if (res.ok) {

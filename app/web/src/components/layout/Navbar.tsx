@@ -17,7 +17,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const { user, loading, firstName, avatarUrl } = useAuth();
 
   const handleProfileClick = () => {

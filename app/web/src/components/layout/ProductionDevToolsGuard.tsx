@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { isDevMode } from "@/src/lib/app-env";
 
+// NEXT_PUBLIC_APP_ENV is inlined at build time; "development" disables this guard.
 const ACCESS_RESTRICTED_PATH = "/access-restricted";
 const ACCESS_RESTRICTED_URL = `${ACCESS_RESTRICTED_PATH}?reason=devtools`;
 const CONFIRMATION_DELAY_MS = 650;
@@ -87,6 +88,7 @@ export default function ProductionDevToolsGuard() {
         detector({
           interval: 500,
           disableMenu: false,
+          clearLog: false,
           // [1,3,4,5,6,7]: DefineId, DateToString, FuncToString, Debugger,
           // Performance, DebugLib. Size (2) is omitted to avoid resize false positives.
           detectors: [1, 3, 4, 5, 6, 7],

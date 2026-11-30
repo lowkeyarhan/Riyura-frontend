@@ -10,6 +10,8 @@ const getBackendUrl = () =>
 export const backendClient = axios.create({
   baseURL: getBackendUrl().replace(/\/$/, ""),
   headers: { accept: "application/json" },
+  // Routes that omit their own timeout still fail fast instead of hanging.
+  timeout: 15000,
 });
 
 // API Client

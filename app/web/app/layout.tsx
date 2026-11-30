@@ -9,6 +9,7 @@ import { BackendHealthProvider } from "@/src/lib/contexts/BackendHealthContext";
 import Notification from "@riyura/ui-web/Notification";
 import { ServersDownModal } from "@/src/components/ui/ServersDownModal";
 import DevModeBadge from "@/src/components/ui/DevModeBadge";
+import ProductionDevToolsGuard from "@/src/components/layout/ProductionDevToolsGuard";
 import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
@@ -47,6 +48,7 @@ export default function RootLayout({
           </NotificationProvider>
         </ChunkErrorBoundary>
         <DevModeBadge />
+        <ProductionDevToolsGuard />
         <Analytics />
       </body>
     </html>

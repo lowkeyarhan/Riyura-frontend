@@ -2,7 +2,9 @@
   "name": "riyura",
   "version": "0.1.0",
   "private": true,
-  "workspaces": ["app/web"],
+  "workspaces": [
+    "app/web"
+  ],
   "scripts": {
     "dev": "npm run dev -w @riyura/web",
     "build": "npm run build -w @riyura/web",
